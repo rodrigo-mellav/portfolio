@@ -7,7 +7,7 @@
    1. Design Tokens & CSS Variables
    -------------------------------------------------------------------------- */
 :root {
-  /* Color Palette - Deep Obsidian & Editorial Accents */
+  /* Color Palette - Deep Obsidian & Editorial Accents (Dark Default) */
   --black: #050505;
   --dark-gray: #151515;
   --mid-gray: #242424;
@@ -15,23 +15,85 @@
   --light-gray: #a3a3a3;
   --white: #f5f5f5;
 
-  /* Signature Violet / Neon Purple Accent */
-  --accent: #8b5cf6;
-  --color-purple-accent: #8b5cf6;
-  --accent-hover: #a855f7;
-  --accent-orange: #a855f7;
-  --accent-glow: rgba(139, 92, 246, 0.22);
-  --accent-dim: rgba(139, 92, 246, 0.08);
+  /* Signature Circuito Palette Accent */
+  --palette-navy: #042a4a;
+  --palette-teal: #0e7c86;
+  --palette-turquoise: #22d3c5;
+  --palette-mint: #9bfce0;
+
+  --accent: #22d3c5;
+  --color-purple-accent: #22d3c5;
+  --accent-hover: #9bfce0;
+  --accent-orange: #0e7c86;
+  --accent-glow: rgba(34, 211, 197, 0.22);
+  --accent-dim: rgba(14, 124, 134, 0.14);
+  --accent-on-text: #050505;
 
   /* Backgrounds & Surfaces */
   --bg-primary: var(--black);
   --bg-surface: var(--dark-gray);
   --bg-surface-elevated: #1a1a1a;
+  --bg-header: rgba(5, 5, 5, 0.88);
+  --bg-header-scrolled: rgba(5, 5, 5, 0.96);
+  --border-header-scrolled: rgba(245, 245, 245, 0.16);
+  --bg-status-pill: rgba(21, 21, 21, 0.8);
+  --border-status-pill: rgba(34, 211, 197, 0.35);
+  --bg-stage: #0d0d0d;
+  --bg-overlay: rgba(5, 5, 5, 0.8);
+  --bg-overlay-strong: rgba(5, 5, 5, 0.94);
+  --bg-modal-backdrop: rgba(5, 5, 5, 0.85);
+  --bg-tech-hover: #111111;
+  --bg-channel-hover: #191919;
+  --bg-input: #0d0d0d;
+  --bg-input-focus: #141414;
+  --bg-terminal-header: #0d0d0d;
+
+  /* Editorial Buttons & Interactive Tokens */
+  --btn-editorial-bg: var(--white);
+  --btn-editorial-text: var(--black);
+  --btn-editorial-border: var(--white);
+  --btn-editorial-hover-bg: var(--accent);
+  --btn-editorial-hover-text: var(--black);
+  --selection-bg: var(--accent);
+  --selection-text: var(--black);
+  --status-dot-bg: var(--accent);
+  --tech-hover-name: var(--accent-hover);
+  --editorial-num-color: rgba(245, 245, 245, 0.08);
+  --tech-divider-color: rgba(34, 211, 197, 0.18);
+
+  /* Atmospheric Glows */
+  --ambient-top-bg: radial-gradient(circle, rgba(34, 211, 197, 0.08) 0%, rgba(14, 124, 134, 0.04) 40%, rgba(5, 5, 5, 0) 70%);
+  --ambient-bottom-bg: radial-gradient(circle, rgba(14, 124, 134, 0.09) 0%, rgba(4, 42, 74, 0.14) 40%, rgba(5, 5, 5, 0) 70%);
+  --hero-bg:
+    radial-gradient(circle at 85% 20%, rgba(34, 211, 197, 0.08) 0%, rgba(14, 124, 134, 0.04) 28%, transparent 52%),
+    radial-gradient(circle at 10% 80%, rgba(4, 42, 74, 0.24) 0%, transparent 45%);
+
+  /* Contact & Status Tokens */
+  --contact-btn-bg: rgba(4, 42, 74, 0.25);
+  --contact-btn-shadow: 0 0 16px rgba(34, 211, 197, 0.12), inset 0 1px 0 rgba(155, 252, 224, 0.06);
+  --contact-btn-hover-bg: rgba(14, 124, 134, 0.26);
+  --contact-btn-hover-text: var(--white);
+  --contact-btn-hover-shadow: 0 0 24px rgba(34, 211, 197, 0.26), inset 0 0 10px rgba(155, 252, 224, 0.1);
+  --status-banner-bg: rgba(14, 124, 134, 0.14);
+  --status-banner-border: rgba(34, 211, 197, 0.4);
+  --status-success-bg: rgba(14, 124, 134, 0.18);
+  --status-success-border: var(--palette-turquoise);
+  --status-success-color: var(--palette-mint);
+
+  /* Terminal & Zoom Modal Tokens */
+  --terminal-text: #cbd5e1;
+  --code-keyword-color: var(--palette-teal);
+  --code-string-color: var(--palette-mint);
+  --terminal-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(34, 211, 197, 0.14);
+  --zoom-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+  --zoom-btn-color: var(--accent-hover);
+  --zoom-btn-border: var(--accent);
+  --card-shadow: none;
 
   /* Editorial Borders */
   --border-subtle: rgba(245, 245, 245, 0.09);
   --border-strong: rgba(245, 245, 245, 0.22);
-  --border-accent: rgba(139, 92, 246, 0.4);
+  --border-accent: rgba(34, 211, 197, 0.4);
 
   /* Typography Stack */
   --font-display: "Archivo", "Space Grotesk", -apple-system, sans-serif;
@@ -97,7 +159,7 @@ body {
   max-width: 900px;
   max-height: 900px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.09), rgba(5, 5, 5, 0) 70%);
+  background: var(--ambient-top-bg);
   pointer-events: none;
   z-index: 0;
 }
@@ -111,14 +173,14 @@ body {
   max-width: 1000px;
   max-height: 1000px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.06), rgba(5, 5, 5, 0) 70%);
+  background: var(--ambient-bottom-bg);
   pointer-events: none;
   z-index: 0;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: var(--white);
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
 }
 
 :focus-visible {
@@ -244,7 +306,7 @@ section[id], article[id], div[id] {
   font-size: clamp(3.5rem, 11vw, 9.5rem);
   line-height: 0.8;
   letter-spacing: -0.06em;
-  color: rgba(245, 245, 245, 0.08);
+  color: var(--editorial-num-color);
   user-select: none;
 }
 

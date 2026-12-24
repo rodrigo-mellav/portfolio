@@ -40,6 +40,8 @@ const imageZoomState = {
     projectIndex: null,
     currentIndex: 0
 };
+const carouselAutoplayInterval = 5000;
+const carouselAutoplayResumeDelay = 2000;
 
 function createProjectSpread(project, index) {
     const spread = document.createElement('article');
@@ -48,7 +50,8 @@ function createProjectSpread(project, index) {
 
     carouselStates[index] = {
         currentIndex: 0,
-        images: project.images
+        images: project.images,
+        autoplayTimer: null
     };
 
     spread.innerHTML = `
@@ -140,6 +143,38 @@ function renderProjects() {
     setupCarousels();
 }
 
+function startCarouselAutoplay(projectIndex, delay = carouselAutoplayInterval) {
+    const state = carouselStates[projectIndex];
+    const carousel = document.querySelector(`[data-carousel="${projectIndex}"]`);
+    const modal = document.getElementById('image-zoom-modal');
+    if (!state || !carousel || state.images.length < 2 || state.autoplayTimer !== null) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
+    if (carousel.matches(':hover') || carousel.querySelector(':focus-visible')) return;
+    if (modal && modal.classList.contains('is-open')) return;
+
+    state.autoplayTimer = window.setTimeout(() => {
+        state.autoplayTimer = null;
+        changeCarouselSlide(projectIndex, 1);
+        startCarouselAutoplay(projectIndex);
+    }, delay);
+}
+
+function stopCarouselAutoplay(projectIndex) {
+    const state = carouselStates[projectIndex];
+    if (!state || state.autoplayTimer === null) return;
+
+    window.clearTimeout(state.autoplayTimer);
+    state.autoplayTimer = null;
+}
+
+function startAllCarouselAutoplay() {
+    Object.keys(carouselStates).forEach(startCarouselAutoplay);
+}
+
+function stopAllCarouselAutoplay() {
+    Object.keys(carouselStates).forEach(stopCarouselAutoplay);
+}
+
 function setupCarousels() {
     // Manejo de botones prev y next
     document.querySelectorAll('[data-carousel-prev]').forEach(btn => {
@@ -186,6 +221,31 @@ function setupCarousels() {
             }
         });
     });
+
+    document.querySelectorAll('.project-carousel-container').forEach(carousel => {
+        const projectIndex = carousel.getAttribute('data-carousel');
+        carousel.addEventListener('mouseenter', () => stopCarouselAutoplay(projectIndex));
+        carousel.addEventListener('mouseleave', () => startCarouselAutoplay(projectIndex, carouselAutoplayResumeDelay));
+        carousel.addEventListener('focusin', event => {
+            if (event.target.matches(':focus-visible')) {
+                stopCarouselAutoplay(projectIndex);
+            }
+        });
+        carousel.addEventListener('focusout', event => {
+            if (!carousel.contains(event.relatedTarget)) {
+                startCarouselAutoplay(projectIndex, carouselAutoplayResumeDelay);
+            }
+        });
+        startCarouselAutoplay(projectIndex);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopAllCarouselAutoplay();
+        } else {
+            startAllCarouselAutoplay();
+        }
+    });
 }
 
 function changeCarouselSlide(projectIndex, delta) {
@@ -230,6 +290,7 @@ function setupImageZoomModal() {
     const closeModal = () => {
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
+        startAllCarouselAutoplay();
     };
 
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
@@ -256,6 +317,7 @@ function openImageZoom(projectIndex, imageIndex) {
 
     imageZoomState.projectIndex = projectIndex;
     imageZoomState.currentIndex = imageIndex;
+    stopAllCarouselAutoplay();
     updateZoomImage();
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');

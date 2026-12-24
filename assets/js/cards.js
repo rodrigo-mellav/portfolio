@@ -126,6 +126,37 @@ skills: [
     projects: [
         {
             number: '01',
+            badge: 'FULL STACK / ONLINE BOOKSTORE',
+            title: 'BOOKLY',
+            subtitle: 'E-COMMERCE DE LIBROS CON GESTIÓN DE PEDIDOS & RECOMENDACIONES',
+            description: 'Tienda online full-stack para descubrir y comprar libros, con catálogo paginado y buscador, carrito persistente, checkout con cálculo de despacho y cupones, historial y seguimiento de pedidos. Incluye panel administrativo con analíticas y recomendaciones basadas en machine learning. La integración con Flow funciona exclusivamente en Sandbox: no se procesan pagos reales.',
+            images: [
+                'assets/img/bookly-1.webp',
+                'assets/img/bookly-2.webp',
+                'assets/img/bookly-3.webp',
+                'assets/img/bookly-4.webp',
+                'assets/img/bookly-5.webp',
+                'assets/img/bookly-6.webp',
+                'assets/img/bookly-7.webp',
+                'assets/img/bookly-8.webp',
+                'assets/img/bookly-9.webp',
+                'assets/img/bookly-10.webp',
+                'assets/img/bookly-11.webp',
+                'assets/img/bookly-12.webp',
+                'assets/img/bookly-13.webp'
+            ],
+            technologies: ['PYTHON', 'DJANGO 5.2', 'MYSQL', 'JAVASCRIPT', 'FLOW SANDBOX', 'BREVO / ANYMAIL', 'REPORTLAB', 'SCIKIT-LEARN'],
+            stats: [
+                { label: 'ARQUITECTURA', value: 'DJANGO MVT / E-COMMERCE' },
+                { label: 'BACKEND', value: 'PYTHON / DJANGO 5.2' },
+                { label: 'BASE DE DATOS', value: 'MYSQL / ORM DJANGO' },
+                { label: 'ENFOQUE', value: 'CATÁLOGO, PEDIDOS & RECOMENDACIONES ML' }
+            ],
+            github: 'https://github.com/rodrigo-mellav/bookly',
+            demo: ''
+        },
+        {
+            number: '02',
             badge: 'FULL STACK / GAMING MARKETPLACE',
             title: 'GAME STORE',
             subtitle: 'PLATAFORMA E-COMMERCE DE DISTRIBUCIÓN DIGITAL DE VIDEOJUEGOS',
@@ -150,7 +181,7 @@ skills: [
             demo: ''
         },
         {
-            number: '02',
+            number: '03',
             badge: 'FULL STACK / FINANCIAL WEB APP',
             title: 'EXPENSE FLOW',
             subtitle: 'SISTEMA DE GESTIÓN DE FINANZAS PERSONALES & ANALÍTICA DE GASTOS',
@@ -164,10 +195,10 @@ skills: [
                 'assets/img/expenseflow-6.webp',
                 'assets/img/expenseflow-7.webp'
             ],
-            technologies: ['PYTHON', 'DJANGO', 'SQLITE', 'JAVASCRIPT', 'BOOTSTRAP 5', 'CHART.JS'],
+            technologies: ['PYTHON', 'DJANGO', 'SQLITE3', 'JAVASCRIPT', 'BOOTSTRAP 5', 'CHART.JS'],
             stats: [
                 { label: 'ARQUITECTURA', value: 'DJANGO MVT + JSON ENDPOINTS' },
-                { label: 'BACKEND', value: 'PYTHON 3 / DJANGO 5' },
+                { label: 'BACKEND', value: 'PYTHON / DJANGO 5' },
                 { label: 'BASE DE DATOS', value: 'SQLITE3 / ORM DJANGO' },
                 { label: 'ENFOQUE', value: 'ANALÍTICA DE GASTOS & UI RESPONSIVA' }
             ],
